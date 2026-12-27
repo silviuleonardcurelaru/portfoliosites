@@ -786,3 +786,92 @@ h1, h2 {
   color: white;
 }
 
+/* Vorschaufenster auf projects.html (about.html) */
+.page-preview {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.page-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background-color: #2b572e;
+}
+
+.page-preview-bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.page-preview-bar p {
+  margin: 0 0 0 8px;
+  font-size: 0.8rem;
+  color: #ffffff;
+}
+
+.page-preview-window {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+}
+
+/* Seite doppelt so breit laden und auf die Hälfte verkleinern */
+.page-preview-window iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  border: none;
+  transform: scale(0.5);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+/* Link liegt über dem gesamten Fenster */
+.page-preview-link {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 15px;
+  text-decoration: none;
+}
+
+.page-preview-link span {
+  padding: 8px 15px;
+  border-radius: 20px;
+  background-color: #2b572e;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.page-preview-link:hover span {
+  background-color: #000000;
+}
+
+.page-preview-link:focus-visible {
+  outline: 3px solid #000000;
+  outline-offset: -3px;
+}
+
+/* Auf großen Bildschirmen weniger stark verkleinern, damit es lesbar bleibt */
+@media (min-width: 769px) {
+  .page-preview-window {
+    height: 525px;
+  }
+
+  .page-preview-window iframe {
+    width: calc(100% / 0.7);
+    height: calc(100% / 0.7);
+    transform: scale(0.7);
+  }
+}
