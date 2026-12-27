@@ -151,9 +151,9 @@ textarea {
 }
 
 @media print,
-  (-webkit-min-device-pixel-ratio: 1.25),
-  (min-resolution: 1.25dppx),
-  (min-resolution: 120dpi) {
+(-webkit-min-device-pixel-ratio: 1.25),
+(min-resolution: 1.25dppx),
+(min-resolution: 120dpi) {
   /* Style adjustments for high resolution devices */
 }
 
@@ -332,30 +332,6 @@ h1, h2 {
   gap: 15px;
 }
 
-.skill-card {
-  position: relative;
-  width: 180px;
-  height: 80px;
-  perspective: 1000px;
-  cursor: pointer;
-}
-
-.skill-front, .skill-back {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  backface-visibility: hidden;
-  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
-  padding: 10px;
-  box-sizing: border-box;
-}
-
 .skills-carousel-container {
   position: relative;
   display: flex;
@@ -384,14 +360,21 @@ h1, h2 {
   display: none; /* Chrome/Safari */
 }
 
-/* Vertikale Skill-Cards */
+/* Skill-Cards: Name im grünen Kopf, Niveau und Details darunter */
 .skill-card {
-  position: relative;
-  flex:0 0 180px;
-  height: 240px;     /* Vertikale Höhe für Hochformat */
-  perspective: 1000px;
-  cursor: pointer;
+  flex: 0 0 180px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
 
+.skill-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 14px rgba(0, 0, 0, 0.2);
 }
 
 /* Pfeil-Buttons */
@@ -428,40 +411,41 @@ h1, h2 {
 }
 
 .skill-front {
-  background-color: rgb(66 203 68 / 0.82);
-  color: white;
+  padding: 16px 14px;
+  background-color: rgb(135 224 137 / 0.82);
+  color: #ffffff;
+  font-size: 1.1rem;
   font-weight: bold;
-  font-size: 1.1em;
-  border: 2px solid rgb(66 203 68 / 0.82);
-  transform: rotateX(0deg);
 }
 
 .skill-back {
-  background-color: rgb(66 203 68 / 0.82);
-  color: white;
-  transform: rotateX(-180deg);
-  border: 2px solid rgb(66 203 68 / 0.82);
+  flex-grow: 1;
+  padding: 14px;
 }
 
+/* Niveau als Label */
 .skill-back strong {
-  color: #ffffff;
-  font-size: 0.9em;
-  margin-bottom: 4px;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background-color: #dff3df;
+  color: rgb(95 168 97 / 0.82);
+  font-size: 0.85rem;
+  line-height: 1.3;
 }
 
 .skill-back p {
-  margin: 0;
-  font-size: 0.75em;
-  line-height: 1.2;
+  margin: 10px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
 }
 
-.skill-card:hover .skill-front {
-  transform: rotateX(180deg);
+@media (prefers-reduced-motion: reduce) {
+  .skill-card {
+    transition: none;
+  }
 }
 
-.skill-card:hover .skill-back {
-  transform: rotateX(0deg);
-}
 #lebenslauf {
   margin-top: 40px;
   margin-bottom: 40px;
@@ -533,6 +517,7 @@ h1, h2 {
   width: 100%;
   background-color: rgb(135 224 137 / 0.82);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
   z-index: 1000;
 }
 
@@ -621,6 +606,7 @@ h1, h2 {
     width: 100%;
     background-color: rgb(135 224 137 / 0.82);
     box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.3s ease-out;
@@ -786,13 +772,14 @@ h1, h2 {
   color: white;
 }
 
+
 /* Vorschaufenster auf projects.html (about.html) */
 .page-preview {
   position: relative;
   border-radius: 8px;
   overflow: hidden;
   background-color: #ffffff;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 15px rgb(95 168 97 / 0.82);
 }
 
 .page-preview-bar {
